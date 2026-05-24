@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alcaraz Conservas — Hub operativo</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root{--az:#1F3864;--na:#E65100;--ro:#A32D2D;--ve:#0F6E56;--am:#854F0B;--purp:#534AB7;
+  --bg:#ffffff;--bg2:#f5f5f5;--bg3:#f0f0f0;--bdr:#e0e0e0;--bdr2:#ccc;
+  --txt:#111;--txt2:#555;--txt3:#888;
+  --danger-bg:#FCEBEB;--danger-txt:#A32D2D;--danger-bdr:#f7c1c1;
+  --warning-bg:#FAEEDA;--warning-txt:#633806;--warning-bdr:#FAC775;
+  --success-bg:#E1F5EE;--success-txt:#0F6E56;--success-bdr:#9FE1CB;
+  --info-bg:#E6F1FB;--info-txt:#185FA5;--info-bdr:#B5D4F4;
+  --radius:8px;--radius-lg:12px;}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#1a1a1a;--bg2:#222;--bg3:#2a2a2a;--bdr:#333;--bdr2:#444;
+    --txt:#f0f0f0;--txt2:#aaa;--txt3:#666;
+    --danger-bg:#2a1010;--danger-txt:#f09595;--danger-bdr:#5a2020;
+    --warning-bg:#2a1f05;--warning-txt:#FAC775;--warning-bdr:#5a3a0a;
+    --success-bg:#0a1f15;--success-txt:#5DCAA5;--success-bdr:#0a4030;
+    --info-bg:#0a1525;--info-txt:#85B7EB;--info-bdr:#0a2545;}}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:14px;line-height:1.5;}
+.topbar{background:var(--az);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:100;}
+.topbar h1{font-size:15px;font-weight:600;margin:0;}
+.topbar-sub{font-size:11px;opacity:.7;}
+.rpill{padding:3px 10px;border-radius:20px;font-size:11px;cursor:pointer;border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.7);background:transparent;transition:all .15s;}
+.rpill.on{background:#fff;color:var(--az);border-color:#fff;font-weight:600;}
+.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--bdr);background:var(--bg);position:sticky;top:52px;z-index:99;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{padding:10px 14px;font-size:13px;color:var(--txt2);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;flex-shrink:0;transition:all .15s;}
+.tab:hover{color:var(--txt);}
+.tab.on{color:var(--az);border-bottom-color:var(--az);font-weight:600;}
+.pane{display:none;padding:14px;max-width:1200px;margin:0 auto;}
+.pane.on{display:block;}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px;}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px;}
+@media(max-width:700px){.g4{grid-template-columns:repeat(2,1fr);}.g3,.g2{grid-template-columns:1fr;}}
+@media(max-width:400px){.g4{grid-template-columns:1fr;}}
+.met{background:var(--bg2);border-radius:var(--radius);padding:12px 14px;}
+.met-l{font-size:11px;color:var(--txt2);margin-bottom:4px;display:flex;align-items:center;gap:5px;}
+.met-v{font-size:20px;font-weight:600;color:var(--txt);line-height:1.1;}
+.met-s{font-size:11px;color:var(--txt3);margin-top:3px;}
+.card{background:var(--bg);border:1px solid var(--bdr);border-radius:var(--radius-lg);padding:14px 16px;margin-bottom:12px;}
+.card-h{font-size:13px;font-weight:600;color:var(--txt);margin-bottom:12px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.alr{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border-radius:var(--radius);margin-bottom:7px;font-size:12px;}
+.alr.r{background:var(--danger-bg);color:var(--danger-txt);border:1px solid var(--danger-bdr);}
+.alr.a{background:var(--warning-bg);color:var(--warning-txt);border:1px solid var(--warning-bdr);}
+.alr.g{background:var(--success-bg);color:var(--success-txt);border:1px solid var(--success-bdr);}
+.alr.b{background:var(--info-bg);color:var(--info-txt);border:1px solid var(--info-bdr);}
+.pb{height:6px;border-radius:3px;background:var(--bg3);overflow:hidden;margin-top:5px;}
+.pf{height:100%;border-radius:3px;}
+.pz{background:var(--bg2);border-radius:var(--radius);padding:10px 12px;margin-bottom:7px;}
+.pz-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;}
+.bd-r{background:var(--danger-bg);color:var(--danger-txt);}
+.bd-a{background:var(--warning-bg);color:var(--warning-txt);}
+.bd-g{background:var(--success-bg);color:var(--success-txt);}
+.bd-b{background:var(--info-bg);color:var(--info-txt);}
+.bd-n{background:var(--bg3);color:var(--txt2);}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+th{padding:7px 10px;font-size:11px;font-weight:600;color:var(--txt2);border-bottom:1px solid var(--bdr);text-align:left;}
+td{padding:9px 10px;border-bottom:1px solid var(--bdr);vertical-align:middle;color:var(--txt);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--bg2);}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;}
+.fg label{font-size:11px;font-weight:600;color:var(--txt2);}
+select,input[type=text],input[type=number],input[type=date]{
+  width:100%;font-size:13px;padding:8px 10px;border:1px solid var(--bdr2);
+  border-radius:var(--radius);background:var(--bg);color:var(--txt);outline:none;}
+select:focus,input:focus{border-color:var(--az);}
+.frow{display:grid;gap:10px;margin-bottom:10px;}
+.btn-p{background:var(--az);color:#fff;border:none;padding:10px 18px;border-radius:var(--radius);font-size:13px;font-weight:600;cursor:pointer;width:100%;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn-p:hover{background:#2a4d8c;}
+.btn-p:disabled{opacity:.5;cursor:not-allowed;}
+.btn-s{background:var(--bg2);color:var(--txt);border:1px solid var(--bdr);padding:7px 14px;border-radius:var(--radius);font-size:12px;cursor:pointer;}
+.btn-s:hover{background:var(--bg3);}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.status-bar{background:var(--bg2);padding:6px 16px;font-size:11px;color:var(--txt2);display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--bdr);flex-wrap:wrap;}
+.sdot{width:7px;height:7px;border-radius:50%;background:var(--bdr2);flex-shrink:0;}
+.sdot.ok{background:#0F6E56;}
+.sdot.err{background:#A32D2D;}
+.toast{position:fixed;bottom:20px;right:20px;left:20px;max-width:360px;margin:0 auto;background:var(--az);color:#fff;padding:12px 18px;border-radius:var(--radius-lg);font-size:13px;opacity:0;transition:opacity .3s;z-index:999;text-align:center;}
+.toast.show{opacity:1;}
+.rack-r{display:grid;grid-template-columns:120px 1fr 1fr 1fr 1fr;gap:4px;align-items:center;margin-bottom:4px;}
+@media(max-width:500px){.rack-r{grid-template-columns:90px 1fr 1fr 1fr 1fr;}}
+.rrl{font-size:10px;color:var(--txt2);font-weight:600;}
+.rc{border-radius:3px;padding:5px 4px;font-size:10px;border:1px solid var(--bdr);background:var(--bg2);color:var(--txt2);text-align:center;}
+.rc.ok{background:var(--success-bg);border-color:var(--success-bdr);color:var(--success-txt);font-weight:600;}
+.rc.err{background:var(--danger-bg);border-color:var(--danger-bdr);color:var(--danger-txt);font-weight:600;}
+.rc.ovf{background:var(--warning-bg);border-color:var(--warning-bdr);color:var(--warning-txt);font-weight:600;}
+.doc-it{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bdr);}
+.doc-it:last-child{border-bottom:none;}
+.doc-ic{width:34px;height:34px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.doc-nm{font-size:13px;font-weight:600;color:var(--txt);}
+.doc-mt{font-size:11px;color:var(--txt3);margin-top:1px;}
+.sec-t{font-size:11px;font-weight:600;color:var(--txt3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div style="display:flex;align-items:center;gap:10px;">
+    <i class="ti ti-building-warehouse" style="font-size:22px;"></i>
+    <div>
+      <h1>Alcaraz Conservas</h1>
+      <div class="topbar-sub" id="last-sync">Conectando...</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+    <span style="font-size:11px;color:rgba(255,255,255,.6);">Rol:</span>
+    <button class="rpill on" onclick="setRol(this)">Depósito</button>
+    <button class="rpill" onclick="setRol(this)">Ventas</button>
+    <button class="rpill" onclick="setRol(this)">Admin</button>
+    <button class="rpill" onclick="setRol(this)">Dirección</button>
+  </div>
+</div>
+
+<div class="status-bar">
+  <div class="sdot" id="sdot"></div>
+  <span id="stext">Iniciando...</span>
+  <button class="btn-s" style="margin-left:auto;padding:3px 10px;font-size:11px;" onclick="inicializar()">
+    <i class="ti ti-refresh"></i> Actualizar
+  </button>
+</div>
+
+<div class="tabs">
+  <div class="tab on" onclick="showTab(this,'panel')"><i class="ti ti-layout-dashboard"></i> Panel</div>
+  <div class="tab" onclick="showTab(this,'deposito')"><i class="ti ti-stack-2"></i> Depósito</div>
+  <div class="tab" onclick="showTab(this,'movimientos')"><i class="ti ti-arrows-transfer-up"></i> Movimientos</div>
+  <div class="tab" onclick="showTab(this,'cuarentena')"><i class="ti ti-alert-triangle"></i> Cuarentena</div>
+  <div class="tab" onclick="showTab(this,'cola')"><i class="ti ti-list-check"></i> Elaboración</div>
+  <div class="tab" onclick="showTab(this,'docs')"><i class="ti ti-files"></i> Documentos</div>
+</div>
+
+<!-- PANEL -->
+<div id="p-panel" class="pane on">
+  <div class="g4">
+    <div class="met"><div class="met-l"><i class="ti ti-alert-circle" style="color:var(--danger-txt);"></i> Alertas críticas</div><div class="met-v" style="color:var(--danger-txt);">5</div><div class="met-s">sin stock · reponer</div></div>
+    <div class="met"><div class="met-l"><i class="ti ti-package"></i> Rack pulmón</div><div class="met-v">21.1 pal</div><div class="met-s">16 filas · 30-60d stock</div></div>
+    <div class="met"><div class="met-l"><i class="ti ti-stack"></i> Rack techado</div><div class="met-v">22.6 pal</div><div class="met-s">32 columnas</div></div>
+    <div class="met"><div class="met-l"><i class="ti ti-lock" style="color:var(--danger-txt);"></i> Cuarentena</div><div class="met-v" style="color:var(--danger-txt);">28/30</div><div class="met-s">Bloque C · ajustado</div></div>
+  </div>
+  <div class="g2">
+    <div>
+      <div class="card">
+        <div class="card-h"><i class="ti ti-alert-circle" style="color:var(--danger-txt);"></i> Reponer urgente</div>
+        <div class="alr r"><i class="ti ti-x"></i><div><strong>Chucrut 300g</strong> · sin stock · RG-F7</div></div>
+        <div class="alr r"><i class="ti ti-x"></i><div><strong>Pepinillos 310g</strong> · sin stock · RG-F10</div></div>
+        <div class="alr r"><i class="ti ti-x"></i><div><strong>Sriracha 250g</strong> · 605u · RC-F3</div></div>
+        <div class="alr r"><i class="ti ti-x"></i><div><strong>Salsa de Soja 180g</strong> · negativo · RC-F5</div></div>
+        <div class="alr a"><i class="ti ti-alert-triangle"></i><div><strong>Agridulce Sauce 250g</strong> · 921u · 26%</div></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><i class="ti ti-chart-bar"></i> Ocupación de zonas</div>
+        <div class="pz"><div class="pz-top"><span>Rack pulmón grande</span><strong>52%</strong></div><div class="pb"><div class="pf" style="width:52%;background:#0F6E56;"></div></div><div style="font-size:10px;color:var(--txt3);margin-top:3px;">15.6 pal de 30 equiv.</div></div>
+        <div class="pz"><div class="pz-top"><span>Rack pulmón chico</span><strong>30%</strong></div><div class="pb"><div class="pf" style="width:30%;background:#534AB7;"></div></div><div style="font-size:10px;color:var(--txt3);margin-top:3px;">5.5 pal de 18 equiv.</div></div>
+        <div class="pz"><div class="pz-top"><span>Rack techado</span><strong>24%</strong></div><div class="pb"><div class="pf" style="width:24%;background:#E65100;"></div></div><div style="font-size:10px;color:var(--txt3);margin-top:3px;">22.6 pal de 96 equiv.</div></div>
+        <div class="pz"><div class="pz-top"><span style="color:var(--danger-txt);font-weight:600;">Cuarentena Bloque C</span><strong style="color:var(--danger-txt);">93%</strong></div><div class="pb"><div class="pf" style="width:93%;background:#A32D2D;"></div></div><div style="font-size:10px;color:var(--danger-txt);margin-top:3px;">28 pal de 30 · solo 2 libres</div></div>
+        <div class="pz"><div class="pz-top"><span>Galpón separado</span><strong>86%</strong></div><div class="pb"><div class="pf" style="width:86%;background:#5F5E5A;"></div></div><div style="font-size:10px;color:var(--txt3);margin-top:3px;">146 pal de 170</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-h"><i class="ti ti-history"></i> Últimos movimientos
+          <button class="btn-s" style="margin-left:auto;font-size:11px;" onclick="cargarMovimientos()"><i class="ti ti-refresh"></i></button>
+        </div>
+        <table><thead><tr><th>Hora</th><th>Tipo</th><th>Producto</th><th>Operario</th></tr></thead>
+        <tbody id="panel-mov-tabla"><tr><td colspan="4" style="text-align:center;color:var(--txt3);padding:20px;">Cargando...</td></tr></tbody></table>
+        <button class="btn-s" style="margin-top:10px;width:100%;" onclick="showTabById('movimientos')">Registrar movimiento →</button>
+      </div>
+      <div class="card">
+        <div class="card-h"><i class="ti ti-lock"></i> Próximas liberaciones de cuarentena</div>
+        <table><thead><tr><th>Posición</th><th>Producto</th><th>Libera</th><th>Estado</th></tr></thead>
+        <tbody id="panel-cuar-tabla"><tr><td colspan="4" style="text-align:center;color:var(--txt3);padding:20px;">Cargando...</td></tr></tbody></table>
+        <button class="btn-s" style="margin-top:10px;width:100%;" onclick="showTabById('cuarentena')">Ver cuarentena completa →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DEPÓSITO -->
+<div id="p-deposito" class="pane">
+  <div class="card">
+    <div class="card-h"><i class="ti ti-stack-2"></i> Rack pulmón grande — top 10 conservas · 1 producto por fila</div>
+    <div style="overflow-x:auto;"><div style="min-width:500px;">
+      <div class="rack-r" style="border-bottom:1px solid var(--bdr);padding-bottom:6px;margin-bottom:6px;">
+        <div class="rrl">Fila · Producto</div>
+        <div style="text-align:center;font-size:10px;font-weight:600;color:var(--txt2);">H3</div>
+        <div style="text-align:center;font-size:10px;font-weight:600;color:var(--txt2);">H2A</div>
+        <div style="text-align:center;font-size:10px;font-weight:600;color:var(--txt2);">H2B</div>
+        <div style="text-align:center;font-size:10px;font-weight:600;color:var(--txt2);">H1</div>
+      </div>
+      <div class="rack-r"><div class="rrl">F1 Berenjenas 300g</div><div class="rc ok">5.4p</div><div class="rc ok">–</div><div class="rc ok">–</div><div class="rc ovf">→T 8.4</div></div>
+      <div class="rack-r"><div class="rrl">F2 Alcauciles 310g</div><div class="rc ok">2.4p</div><div class="rc ok">–</div><div class="rc ok">–</div><div class="rc">libre</div></div>
+      <div class="rack-r"><div class="rrl">F3 Hummus 210g</div><div class="rc ok">1.5p</div><div class="rc ok">–</div><div class="rc ok">–</div><div class="rc">libre</div></div>
+      <div class="rack-r"><div class="rrl">F4 Pasta Ac.V 200g</div><div class="rc ok">0.2p</div><div class="rc ok">–</div><div class="rc ok">–</div><div class="rc">libre</div></div>
+      <div class="rack-r"><div class="rrl">F5 Chucrut 310g</div><div class="rc ok">1.4p</div><div class="rc ok">–</div><div class="rc ok">–</div><div class="rc">libre</div></div>
+      <div class="rack-r"><div class="rrl">F6 Alberti 480g</div><div class="rc ok">3.1p</div><div class="rc ok">–</div><div class="rc ok">–</div><div class="rc ovf">→T 6.1</div></div>
+      <div class="rack-r"><div class="rrl">F7 Chucrut 300g</div><div class="rc err">⚠ sin</div><div class="rc err">⚠ sin</div><div class="rc err">⚠ sin</div><div class="rc err">⚠ sin</div></div>
+      <div class="rack-r"><div class="rrl">F8 Ac.Verdes 350g</div><div class="rc ok">0.2p</div><div class="rc ok">–</div><div class="rc ok">–</div><div class="rc">libre</div></div>
+      <div class="rack-r"><div class="rrl">F9 Pimiento Ag.310g</div><div class="rc ok">1.5p</div><div class="rc ok">–</div><div class="rc ok">–</div><div class="rc ovf">→T 3.0</div></div>
+      <div class="rack-r"><div class="rrl">F10 Pepinillos 310g</div><div class="rc err">⚠ sin</div><div class="rc err">⚠ sin</div><div class="rc err">⚠ sin</div><div class="rc err">⚠ sin</div></div>
+    </div></div>
+    <div style="font-size:10px;color:var(--txt3);margin-top:10px;">ok = con stock · →T = excedente en techo frente · ⚠ sin = sin stock · libre = nivel libre</div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-h"><i class="ti ti-stack-2"></i> Rack pulmón chico — top 6 salsas</div>
+      <table><thead><tr><th>Fila</th><th>Producto</th><th>Stock</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td>RC-F1</td><td>Teriyaki Sauce 250g</td><td>2.3 pal</td><td><span class="badge bd-g">OK</span></td></tr>
+        <tr><td>RC-F2</td><td>Jalapeño Roja 180g</td><td>1.4 pal</td><td><span class="badge bd-g">OK</span></td></tr>
+        <tr><td>RC-F3</td><td>Sriracha 250g</td><td>605u</td><td><span class="badge bd-r">Crítico</span></td></tr>
+        <tr><td>RC-F4</td><td>Jalapeño Verde 180g</td><td>1.1 pal</td><td><span class="badge bd-g">OK</span></td></tr>
+        <tr><td>RC-F5</td><td>Salsa de Soja 180g</td><td>negativo</td><td><span class="badge bd-r">Crítico</span></td></tr>
+        <tr><td>RC-F6</td><td>Jalapeño Ahumado 180g</td><td>0.7 pal</td><td><span class="badge bd-a">Bajo</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="card">
+      <div class="card-h"><i class="ti ti-stack"></i> Rack techado — Rack 1</div>
+      <table><thead><tr><th>Columna</th><th>Producto</th><th>Pal</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td>CA-C1</td><td>Babaganush 170g</td><td>1.0</td><td><span class="badge bd-g">OK</span></td></tr>
+        <tr><td>CA-C2</td><td>Kimchi Regular 310g</td><td>0.8</td><td><span class="badge bd-g">OK</span></td></tr>
+        <tr><td>CA-C3</td><td>Alcaparras 90g</td><td>0.3</td><td><span class="badge bd-a">Bajo</span></td></tr>
+        <tr><td>CA-C4</td><td>Tomate Triturado 480g</td><td>1.7</td><td><span class="badge bd-g">OK</span></td></tr>
+        <tr><td>CB-C1</td><td>Puré Garbanzo 320g</td><td>0.5</td><td><span class="badge bd-a">Bajo</span></td></tr>
+        <tr><td>CB-C2</td><td>Mostaza Dijon 210g</td><td>0.7</td><td><span class="badge bd-g">OK</span></td></tr>
+        <tr><td>CB-C3</td><td>Ajíes Picantes 90g</td><td>0</td><td><span class="badge bd-r">Crítico</span></td></tr>
+        <tr><td>CB-C4</td><td>Agridulce Sauce 250g</td><td>921u</td><td><span class="badge bd-r">Crítico</span></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- MOVIMIENTOS -->
+<div id="p-movimientos" class="pane">
+  <div class="g2">
+    <div class="card">
+      <div class="card-h"><i class="ti ti-plus"></i> Registrar movimiento</div>
+      <div class="fg"><label>Protocolo</label>
+        <select id="s-tipo">
+          <option value="P1">P1 — Producción → Limbo</option>
+          <option value="P2">P2 — Cuarentena → Rack techado</option>
+          <option value="P3">P3 — Rack techado → Rack pulmón</option>
+          <option value="P4">P4 — Rack pulmón → Despacho</option>
+          <option value="P5">P5 — Rack saturado → Techo frente</option>
+          <option value="P6">P6 — Techo frente → Galpón</option>
+          <option value="P7">P7 — Galpón → Rack techado</option>
+          <option value="P8">P8 — Cuarentena desbordada</option>
+        </select>
+      </div>
+      <div class="frow" style="grid-template-columns:1fr 1fr;">
+        <div class="fg"><label>Posición origen</label><input type="text" id="s-origen" placeholder="Ej: Cuar-BC-01"></div>
+        <div class="fg"><label>Posición destino</label><input type="text" id="s-destino" placeholder="Ej: RT-R1-CA-COL2-H3"></div>
+      </div>
+      <div class="fg"><label>Producto</label>
+        <select id="s-prod">
+          <option>Berenjenas en Escabeche 300g</option>
+          <option>Alcauciles al Natural 310g</option>
+          <option>Hummus 210g</option>
+          <option>Pasta Aceitunas Verdes 200g</option>
+          <option>Chucrut Cristo 310g</option>
+          <option>Alberti Peperino 480g</option>
+          <option>Teriyaki Sauce 250g</option>
+          <option>Sriracha Sauce 250g</option>
+          <option>Jalapeño Roja 180g</option>
+          <option>Salsa de Soja 180g</option>
+          <option>Jalapeño Verde 180g</option>
+          <option>Jalapeño Ahumado 180g</option>
+          <option>Mostaza Dijon 210g</option>
+          <option>Kimchi Regular 310g</option>
+          <option>Tomate Triturado 480g</option>
+          <option>Babaganush 170g</option>
+          <option>Chucrut 300g</option>
+          <option>Pepinillos 310g</option>
+          <option>Agridulce Sauce 250g</option>
+          <option>Ajíes Picantes 90g</option>
+          <option>Pimiento Agridulce 310g</option>
+          <option>Aceitunas Verdes 350g</option>
+          <option>Kimchi Picante 310g</option>
+          <option>Kimchi Morado 310g</option>
+        </select>
+      </div>
+      <div class="frow" style="grid-template-columns:1fr 1fr;">
+        <div class="fg"><label>Cantidad (unidades)</label><input type="number" id="s-cant" placeholder="0" min="0"></div>
+        <div class="fg"><label>Operario</label>
+          <select id="s-op">
+            <option>Resp. Rack Pulmón/Techado</option>
+            <option>Resp. Techo Frente</option>
+            <option>Resp. Galpón Separado</option>
+            <option>Producción</option>
+            <option>Ventas</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg"><label>Observación (opcional)</label><input type="text" id="s-obs" placeholder="—"></div>
+      <button class="btn-p" id="btn-reg" onclick="registrarMovimiento()">
+        <i class="ti ti-check"></i> Registrar movimiento
+      </button>
+    </div>
+    <div class="card">
+      <div class="card-h"><i class="ti ti-history"></i> Registro del turno
+        <button class="btn-s" style="margin-left:auto;font-size:11px;" onclick="cargarMovimientos()"><i class="ti ti-refresh"></i> Actualizar</button>
+      </div>
+      <table><thead><tr><th>Hora</th><th>Tipo</th><th>Producto</th><th>Cant.</th><th>Operario</th></tr></thead>
+      <tbody id="mov-tabla"><tr><td colspan="5" style="text-align:center;color:var(--txt3);padding:20px;">Cargando...</td></tr></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- CUARENTENA -->
+<div id="p-cuarentena" class="pane">
+  <div class="g2">
+    <div class="card">
+      <div class="card-h"><i class="ti ti-alert-triangle" style="color:var(--danger-txt);"></i> Bloque C — estado
+        <button class="btn-s" style="margin-left:auto;font-size:11px;" onclick="cargarCuarentena()"><i class="ti ti-refresh"></i></button>
+      </div>
+      <div class="alr r" style="margin-bottom:12px;"><i class="ti ti-alert-circle"></i><div><strong>Ajustado:</strong> 28 de 30 posiciones. Solo 2 libres. Si hay nueva producción: activar P8.</div></div>
+      <table><thead><tr><th>Pos.</th><th>Producto</th><th>Lote</th><th>Elab.</th><th>Libera</th><th>Estado</th></tr></thead>
+      <tbody id="cuar-tabla"><tr><td colspan="6" style="text-align:center;color:var(--txt3);padding:20px;">Cargando...</td></tr></tbody></table>
+    </div>
+    <div class="card">
+      <div class="card-h"><i class="ti ti-plus"></i> Ingresar pallet a cuarentena</div>
+      <div class="fg"><label>Producto</label>
+        <select id="c-prod">
+          <option>— Seleccionar —</option>
+          <option>Berenjenas en Escabeche 300g</option>
+          <option>Alcauciles al Natural 310g</option>
+          <option>Hummus 210g</option>
+          <option>Kimchi Regular 310g</option>
+          <option>Sriracha Sauce 250g</option>
+          <option>Teriyaki Sauce 250g</option>
+          <option>Chucrut Cristo 310g</option>
+          <option>Chucrut 300g</option>
+          <option>Jalapeño Roja 180g</option>
+          <option>Pepinillos 310g</option>
+        </select>
+      </div>
+      <div class="frow" style="grid-template-columns:1fr 1fr;">
+        <div class="fg"><label>Lote</label><input type="text" id="c-lote" placeholder="LOT-2026-XXX"></div>
+        <div class="fg"><label>Fecha elaboración</label><input type="date" id="c-fecha"></div>
+      </div>
+      <div class="fg"><label>Cantidad (unidades)</label><input type="number" id="c-cant" placeholder="0"></div>
+      <div class="alr r" style="margin-bottom:12px;"><i class="ti ti-lock"></i><div>Liberación en <strong>7 días exactos</strong>. Requiere aprobación de calidad antes de ejecutar P2.</div></div>
+      <button class="btn-p" id="btn-cuar" onclick="registrarCuarentena()">
+        <i class="ti ti-lock"></i> Registrar ingreso a cuarentena
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- COLA -->
+<div id="p-cola" class="pane">
+  <div class="card">
+    <div class="card-h"><i class="ti ti-list-check"></i> Cola de elaboración — prioridades al 13/5/2026</div>
+    <div style="overflow-x:auto;">
+      <table><thead><tr><th>Estado</th><th>Producto</th><th>Gramaje</th><th>Stock actual</th><th>Vta 4m</th><th>Cobertura</th><th>Posición rack</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge bd-r">Crítico</span></td><td><strong>Chucrut 300g</strong></td><td>300g</td><td style="color:var(--danger-txt);">sin stock</td><td>6.741u</td><td style="color:var(--danger-txt);">0%</td><td>RG-F7</td></tr>
+        <tr><td><span class="badge bd-r">Crítico</span></td><td><strong>Pepinillos 310g</strong></td><td>310g</td><td style="color:var(--danger-txt);">sin stock</td><td>5.603u</td><td style="color:var(--danger-txt);">0%</td><td>RG-F10</td></tr>
+        <tr><td><span class="badge bd-r">Crítico</span></td><td><strong>Sriracha 250g</strong></td><td>250g</td><td style="color:var(--danger-txt);">605u</td><td>5.315u</td><td style="color:var(--danger-txt);">14%</td><td>RC-F3</td></tr>
+        <tr><td><span class="badge bd-r">Crítico</span></td><td><strong>Salsa de Soja 180g</strong></td><td>180g</td><td style="color:var(--danger-txt);">negativo</td><td>3.851u</td><td style="color:var(--danger-txt);">0%</td><td>RC-F5</td></tr>
+        <tr><td><span class="badge bd-r">Crítico</span></td><td><strong>Ajíes Picantes 90g</strong></td><td>90g</td><td style="color:var(--danger-txt);">sin stock</td><td>3.627u</td><td style="color:var(--danger-txt);">0%</td><td>RT-R1-CB-C3</td></tr>
+        <tr><td><span class="badge bd-a">Urgente</span></td><td>Agridulce Sauce 250g</td><td>250g</td><td>921u</td><td>3.532u</td><td style="color:var(--warning-txt);">26%</td><td>RT-R1-CB-C4</td></tr>
+        <tr><td><span class="badge bd-a">Urgente</span></td><td>Salsa Tahine 200g</td><td>200g</td><td>negativo</td><td>3.198u</td><td style="color:var(--warning-txt);">0%</td><td>RT-R2-CB-C1</td></tr>
+        <tr><td><span class="badge bd-a">Urgente</span></td><td>Kimchi Morado 310g</td><td>310g</td><td>sin stock</td><td>2.463u</td><td style="color:var(--warning-txt);">0%</td><td>RT-R3-CB-C1</td></tr>
+        <tr><td><span class="badge bd-g">Normal</span></td><td>Teriyaki Sauce 250g</td><td>250g</td><td>9.941u</td><td>16.708u</td><td style="color:var(--success-txt);">72%</td><td>RC-F1</td></tr>
+        <tr><td><span class="badge bd-g">Normal</span></td><td>Berenjenas 300g</td><td>300g</td><td>20.452u</td><td>20.452u</td><td style="color:var(--success-txt);">100%</td><td>RG-F1</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- DOCUMENTOS -->
+<div id="p-docs" class="pane">
+  <div class="g3">
+    <div class="card">
+      <div class="sec-t">Depósito</div>
+      <div class="doc-it"><div class="doc-ic" style="background:#FAECE7;color:#993C1D;"><i class="ti ti-file-text"></i></div><div><div class="doc-nm">Plan del depósito</div><div class="doc-mt">Reglas · zonas · asignaciones · v.final</div></div></div>
+      <div class="doc-it"><div class="doc-ic" style="background:#FAECE7;color:#993C1D;"><i class="ti ti-arrows-transfer-up"></i></div><div><div class="doc-nm">Protocolos de transferencia</div><div class="doc-mt">8 protocolos · válvulas de escape</div></div></div>
+      <div class="doc-it"><div class="doc-ic" style="background:#E1F5EE;color:#0F6E56;"><i class="ti ti-table"></i></div><div><div class="doc-nm">Planilla de control</div><div class="doc-mt">Movimientos · posiciones · turnos</div></div></div>
+      <div class="doc-it"><div class="doc-ic" style="background:#FAEEDA;color:#854F0B;"><i class="ti ti-map"></i></div><div><div class="doc-nm">Plano del edificio</div><div class="doc-mt">Zonas · flujo · válvulas de escape</div></div></div>
+      <div class="doc-it"><div class="doc-ic" style="background:#FAEEDA;color:#854F0B;"><i class="ti ti-map-2"></i></div><div><div class="doc-nm">Plano rack pulmón</div><div class="doc-mt">10 filas · 6 salsas · 1 prod/fila</div></div></div>
+      <div class="doc-it"><div class="doc-ic" style="background:#FAEEDA;color:#854F0B;"><i class="ti ti-map-2"></i></div><div><div class="doc-nm">Plano rack techado</div><div class="doc-mt">32 columnas · 1 producto por columna</div></div></div>
+      <div class="doc-it"><div class="doc-ic" style="background:#EDE8FE;color:#534AB7;"><i class="ti ti-tag"></i></div><div><div class="doc-nm">Etiquetas magnéticas</div><div class="doc-mt">Para frente de rack · imán flexible</div></div></div>
+      <div class="doc-it"><div class="doc-ic" style="background:#E1F5EE;color:#0F6E56;"><i class="ti ti-users"></i></div><div><div class="doc-nm">Perfiles de responsabilidad</div><div class="doc-mt">3 roles · indicadores · coordinación</div></div></div>
+    </div>
+    <div class="card">
+      <div class="sec-t">Comercial y distribución</div>
+      <div class="doc-it"><div class="doc-ic" style="background:#E3EFF8;color:#185FA5;"><i class="ti ti-file-analytics"></i></div><div><div class="doc-nm">Diagnóstico maestro</div><div class="doc-mt">521 clientes · 7 líneas · plan 90 días</div></div></div>
+      <div class="doc-it"><div class="doc-ic" style="background:#E3EFF8;color:#185FA5;"><i class="ti ti-building-store"></i></div><div><div class="doc-nm">Modelo comercial</div><div class="doc-mt">Canales · distribución · estrategia</div></div></div>
+      <div class="doc-it"><div class="doc-ic" style="background:#E3EFF8;color:#185FA5;"><i class="ti ti-file-dollar"></i></div><div><div class="doc-nm">Política comercial</div><div class="doc-mt">3 listas · 4 canales · pendiente Lula</div></div></div>
+      <div class="doc-it"><div class="doc-ic" style="background:#EAF3DE;color:#3B6D11;"><i class="ti ti-file-certificate"></i></div><div><div class="doc-nm">Contrato distribuidores</div><div class="doc-mt">Territorio · objetivos · penalidades</div></div></div>
+      <div class="doc-it"><div class="doc-ic" style="background:#EAF3DE;color:#3B6D11;"><i class="ti ti-presentation"></i></div><div><div class="doc-nm">Propuesta de valor</div><div class="doc-mt">En uso por Sol · distribuidores</div></div></div>
+      <div class="doc-it"><div class="doc-ic" style="background:#EAF3DE;color:#3B6D11;"><i class="ti ti-book"></i></div><div><div class="doc-nm">Manual del distribuidor</div><div class="doc-mt">Onboarding · FEFO · argumentos</div></div></div>
+    </div>
+    <div class="card">
+      <div class="sec-t">Operativa y administración</div>
+      <div class="doc-it"><div class="doc-ic" style="background:#FBEAF0;color:#993556;"><i class="ti ti-route"></i></div><div><div class="doc-nm">Circuito del pedido</div><div class="doc-mt">13 pasos · Hebe lo usa hoy</div></div></div>
+      <div class="doc-it"><div class="doc-ic" style="background:#FBEAF0;color:#993556;"><i class="ti ti-calculator"></i></div><div><div class="doc-nm">Control Operaciones B</div><div class="doc-mt">$212M facturado · Ana · pendiente Lula</div></div></div>
+      <div class="doc-it"><div class="doc-ic" style="background:#FAEEDA;color:#854F0B;"><i class="ti ti-list-numbers"></i></div><div><div class="doc-nm">Cola de elaboración</div><div class="doc-mt">63 productos · alertas · historial</div></div></div>
+      <div class="doc-it"><div class="doc-ic" style="background:#F1EFE8;color:#5F5E5A;"><i class="ti ti-checklist"></i></div><div><div class="doc-nm">Plan de trabajo 30 días</div><div class="doc-mt">Semana a semana · checklist</div></div></div>
+      <div class="doc-it"><div class="doc-ic" style="background:#E3EFF8;color:#185FA5;"><i class="ti ti-receipt"></i></div><div><div class="doc-nm">Informe facturación mes 1</div><div class="doc-mt">17 entregables · mes 1 de 3</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var GAS='https://script.google.com/macros/s/AKfycbxrUb5-GEllFhnewTjmOxfkW-etGZs4Di362eeCQFzXhj-X4we2l4nFLaNvuT2-Ywbr/exec';
+var SHEET='1bThUvLwUfrnwoTMfjYU1sD7n-Gr3F2zz7h6lB7t3Yxk';
+var CP={'P1':'bd-n','P2':'bd-a','P3':'bd-b','P4':'bd-g','P5':'bd-a','P6':'bd-n','P7':'bd-b','P8':'bd-r'};
+
+function toast(msg,ok){
+  var t=document.getElementById('toast');
+  t.textContent=msg;
+  t.style.background=ok?'#0F6E56':'#A32D2D';
+  t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},3000);
+}
+
+function status(ok,msg){
+  document.getElementById('sdot').className='sdot '+(ok?'ok':'err');
+  document.getElementById('stext').textContent=msg;
+}
+
+function hora(){
+  var n=new Date();
+  return n.getHours()+':'+String(n.getMinutes()).padStart(2,'0');
+}
+
+function showTab(el,id){
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on');});
+  document.querySelectorAll('.pane').forEach(function(p){p.classList.remove('on');});
+  el.classList.add('on');
+  document.getElementById('p-'+id).classList.add('on');
+}
+
+function showTabById(id){
+  var ids=['panel','deposito','movimientos','cuarentena','cola','docs'];
+  document.querySelectorAll('.tab').forEach(function(t,i){
+    if(ids[i]===id)t.classList.add('on');else t.classList.remove('on');
+  });
+  document.querySelectorAll('.pane').forEach(function(p){p.classList.remove('on');});
+  document.getElementById('p-'+id).classList.add('on');
+}
+
+function setRol(el){
+  document.querySelectorAll('.rpill').forEach(function(b){b.classList.remove('on');});
+  el.classList.add('on');
+}
+
+function diasHasta(f){
+  if(!f)return'—';
+  var hoy=new Date();hoy.setHours(0,0,0,0);
+  var fd=new Date(f);fd.setHours(0,0,0,0);
+  var d=Math.round((fd-hoy)/(86400000));
+  if(d<=0)return'<span class="badge bd-g">Hoy</span>';
+  if(d===1)return'<span class="badge bd-b">Mañana</span>';
+  return'<span class="badge bd-n">'+d+' días</span>';
+}
+
+function cargarMovimientos(){
+  var url='https://docs.google.com/spreadsheets/d/'+SHEET+'/gviz/tq?tqx=out:json&sheet=Movimientos';
+  fetch(url).then(function(r){return r.text();}).then(function(txt){
+    try{
+      var j=JSON.parse(txt.replace(/^[^{]+/,'').replace(/[^}]+$/,''));
+      var rows=(j.table.rows||[]).filter(function(r){return r.c&&r.c[0]&&r.c[0].v;});
+      var t1=document.getElementById('mov-tabla');
+      var t2=document.getElementById('panel-mov-tabla');
+      if(!rows.length){
+        t1.innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--txt3);padding:20px;">Sin movimientos registrados aún</td></tr>';
+        if(t2)t2.innerHTML='<tr><td colspan="4" style="text-align:center;color:var(--txt3);padding:16px;">Sin movimientos aún</td></tr>';
+        status(true,'Sheet conectado · sin movimientos aún');
+        document.getElementById('last-sync').textContent='Conectado · '+hora();
+        return;
+      }
+      var html='',html2='';
+      rows.slice(-8).reverse().forEach(function(r){
+        var c=r.c||[];
+        var h=c[0]&&c[0].v?c[0].v:'—';
+        var tp=c[1]&&c[1].v?c[1].v:'—';
+        var pr=c[4]&&c[4].v?c[4].v:'—';
+        var cn=c[5]&&c[5].v?c[5].v:'—';
+        var op=c[7]&&c[7].v?String(c[7].v).split(' ')[1]||c[7].v:'—';
+        var cl=CP[tp]||'bd-n';
+        html+='<tr><td>'+h+'</td><td><span class="badge '+cl+'">'+tp+'</span></td><td>'+pr+'</td><td>'+cn+'u</td><td>'+op+'</td></tr>';
+        html2+='<tr><td>'+h+'</td><td><span class="badge '+cl+'">'+tp+'</span></td><td>'+pr+'</td><td>'+op+'</td></tr>';
+      });
+      t1.innerHTML=html;
+      if(t2)t2.innerHTML=html2;
+      status(true,'Sheet conectado · '+rows.length+' movimientos · '+hora());
+      document.getElementById('last-sync').textContent='Actualizado '+hora();
+    }catch(e){status(false,'Error leyendo Sheet');}
+  }).catch(function(){status(false,'Sin conexión al Sheet');});
+}
+
+function cargarCuarentena(){
+  var url='https://docs.google.com/spreadsheets/d/'+SHEET+'/gviz/tq?tqx=out:json&sheet=Cuarentena';
+  fetch(url).then(function(r){return r.text();}).then(function(txt){
+    try{
+      var j=JSON.parse(txt.replace(/^[^{]+/,'').replace(/[^}]+$/,''));
+      var rows=(j.table.rows||[]).filter(function(r){return r.c&&r.c[0]&&r.c[0].v;});
+      var t1=document.getElementById('cuar-tabla');
+      var t2=document.getElementById('panel-cuar-tabla');
+      if(!rows.length){
+        t1.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--txt3);padding:20px;">Sin pallets en cuarentena registrados</td></tr>';
+        if(t2)t2.innerHTML='<tr><td colspan="4" style="text-align:center;color:var(--txt3);padding:16px;">Sin entradas</td></tr>';
+        return;
+      }
+      var html='',html2='';
+      rows.forEach(function(r){
+        var c=r.c||[];
+        var pos=c[0]&&c[0].v?c[0].v:'—';
+        var pr=c[1]&&c[1].v?c[1].v:'—';
+        var lt=c[2]&&c[2].v?c[2].v:'—';
+        var el=c[3]&&c[3].v?c[3].v:'—';
+        var lb=c[4]&&c[4].v?c[4].v:'—';
+        var ds=diasHasta(lb);
+        html+='<tr><td>'+pos+'</td><td>'+pr+'</td><td>'+lt+'</td><td>'+el+'</td><td>'+lb+'</td><td>'+ds+'</td></tr>';
+        html2+='<tr><td>'+pos+'</td><td>'+pr+'</td><td>'+lb+'</td><td>'+ds+'</td></tr>';
+      });
+      t1.innerHTML=html;
+      if(t2)t2.innerHTML=html2;
+    }catch(e){}
+  }).catch(function(){});
+}
+
+function registrarMovimiento(){
+  var tipo=document.getElementById('s-tipo').value.split(' — ')[0];
+  var orig=document.getElementById('s-origen').value||'—';
+  var dest=document.getElementById('s-destino').value||'—';
+  var prod=document.getElementById('s-prod').value;
+  var cant=document.getElementById('s-cant').value||'0';
+  var op=document.getElementById('s-op').value;
+  var obs=document.getElementById('s-obs').value||'—';
+  var h=hora();
+  var fecha=new Date().toLocaleDateString('es-AR');
+  var btn=document.getElementById('btn-reg');
+  btn.disabled=true;
+  btn.innerHTML='<span class="spin"></span> Guardando...';
+  var params=new URLSearchParams({
+    action:'append',sheet:'Movimientos',
+    data:JSON.stringify([h,tipo,orig,dest,prod,cant,'',op,obs,fecha])
+  });
+  fetch(GAS+'?'+params).then(function(r){return r.json();}).then(function(d){
+    if(d.ok){
+      toast('Movimiento registrado en el Sheet','ok');
+      document.getElementById('s-cant').value='';
+      document.getElementById('s-obs').value='';
+      setTimeout(cargarMovimientos,1200);
+    }else{toast('Error: '+d.error);}
+  }).catch(function(){
+    toast('Sin conexión. Reintentá en un momento.');
+  }).finally(function(){
+    btn.disabled=false;
+    btn.innerHTML='<i class="ti ti-check"></i> Registrar movimiento';
+  });
+}
+
+function registrarCuarentena(){
+  var prod=document.getElementById('c-prod').value;
+  var lote=document.getElementById('c-lote').value||'—';
+  var fecha=document.getElementById('c-fecha').value;
+  var cant=document.getElementById('c-cant').value||'0';
+  if(!fecha||prod==='— Seleccionar —'){toast('Completá producto y fecha');return;}
+  var f=new Date(fecha);f.setDate(f.getDate()+7);
+  var lib=f.toISOString().split('T')[0];
+  var pos='BC-'+String(Math.floor(Math.random()*28)+1).padStart(2,'0');
+  var btn=document.getElementById('btn-cuar');
+  btn.disabled=true;btn.innerHTML='<span class="spin"></span> Guardando...';
+  var params=new URLSearchParams({
+    action:'append',sheet:'Cuarentena',
+    data:JSON.stringify([pos,prod,lote,fecha,lib,cant,'En cuarentena'])
+  });
+  fetch(GAS+'?'+params).then(function(r){return r.json();}).then(function(d){
+    if(d.ok){
+      toast('Pallet ingresado a cuarentena','ok');
+      document.getElementById('c-lote').value='';
+      document.getElementById('c-fecha').value='';
+      document.getElementById('c-cant').value='';
+      setTimeout(cargarCuarentena,1200);
+    }else{toast('Error: '+d.error);}
+  }).catch(function(){toast('Sin conexión. Reintentá.');
+  }).finally(function(){
+    btn.disabled=false;
+    btn.innerHTML='<i class="ti ti-lock"></i> Registrar ingreso a cuarentena';
+  });
+}
+
+function inicializar(){
+  status(false,'Conectando al Sheet...');
+  cargarMovimientos();
+  cargarCuarentena();
+}
+
+inicializar();
+setInterval(cargarMovimientos,60000);
+</script>
+</body>
+</html>
